@@ -1,6 +1,8 @@
-// Lớp gọi API + lưu phiên. Token nằm trong sessionStorage (mất khi đóng tab).
-// Đánh đổi đã biết: script chạy trong trang đọc được sessionStorage, nên XSS = lộ token.
-// Vì vậy mọi nội dung người khác viết đều chỉ được hiển thị bằng textContent, và CSP chặn script ngoài.
+// API client, session manager, and HTTP telemetry emitter for Red-Team Console & Request Visualiser.
+// Security trade-off: JWT is kept in sessionStorage (cleared when the tab closes).
+// Because in-page scripts can read sessionStorage, any XSS would expose the token.
+// Consequently, all user-supplied and API-returned strings are rendered exclusively via textContent,
+// and Content-Security-Policy blocks inline and external scripts.
 
 const KEY = "pb_session";
 
@@ -10,7 +12,7 @@ export const session = {
       const s = JSON.parse(sessionStorage.getItem(KEY) || "null");
       if (s && s.token && new Date(s.expires_at) > new Date()) return s;
     } catch {
-      /* dữ liệu hỏng: bỏ qua và xoá */
+      /* corrupted session data: ignore and purge */
     }
     sessionStorage.removeItem(KEY);
     return null;
@@ -23,8 +25,8 @@ export const session = {
   },
 };
 
-// Sau khi đăng nhập GitHub, server chuyển về "/#token=...&expires_at=...&role=...".
-// Đọc xong phải xoá ngay khỏi thanh địa chỉ để token không nằm lại trong lịch sử.
+// After GitHub OAuth callback, the server redirects to "/#token=...&expires_at=...&role=...".
+// We consume and immediately scrub the fragment from the URL bar so the token is not left in history.
 export function consumeLoginFragment() {
   const frag = location.hash.slice(1);
   if (!frag || frag.startsWith("/")) return null;
@@ -47,38 +49,122 @@ export function consumeLoginFragment() {
 }
 
 export class ApiError extends Error {
-  constructor(status, message, reason) {
+  constructor(status, message, reason, retryAfter = null) {
     super(message);
     this.status = status;
     this.reason = reason;
+    this.retryAfter = retryAfter;
   }
 }
 
-export async function api(path, { method = "GET", json, form } = {}) {
+function emitPacketEvent(detail) {
+  window.dispatchEvent(new CustomEvent("api-packet", { detail }));
+}
+
+// Low-level probe used by both normal UI calls and Red-Team Console attack simulations.
+// When omitAuth or tokenOverride is set (simulated attacks), we do not clear the user's real session on 403.
+export async function apiProbe(
+  path,
+  { method = "GET", json, form, omitAuth = false, tokenOverride = null, silentVisualiser = false } = {}
+) {
   const headers = {};
   const s = session.get();
-  if (s) headers.Authorization = "Bearer " + s.token;
+  if (tokenOverride !== null) {
+    headers.Authorization = "Bearer " + tokenOverride;
+  } else if (!omitAuth && s) {
+    headers.Authorization = "Bearer " + s.token;
+  }
+
   let body;
   if (json !== undefined) {
     headers["Content-Type"] = "application/json";
     body = JSON.stringify(json);
   } else if (form) {
-    body = form; // để trình duyệt tự đặt Content-Type multipart
+    body = form; // browser sets multipart boundary automatically
   }
-  const res = await fetch("/api/v1" + path, { method, headers, body });
+
+  const fullPath = "/api/v1" + path;
+  const t0 = performance.now();
+  if (!silentVisualiser) {
+    emitPacketEvent({ phase: "send", method, path: fullPath });
+  }
+
+  let res;
+  try {
+    res = await fetch(fullPath, { method, headers, body });
+  } catch (err) {
+    const durationMs = Math.round(performance.now() - t0);
+    if (!silentVisualiser) {
+      emitPacketEvent({
+        phase: "done",
+        method,
+        path: fullPath,
+        status: 0,
+        reason: "network_error",
+        retryAfter: null,
+        durationMs,
+      });
+    }
+    throw err;
+  }
+
+  const durationMs = Math.round(performance.now() - t0);
   const reason = res.headers.get("X-Auth-Reason");
-  // Barem bắt buộc 403 cho cả "hết hạn" lẫn "bị cấm"; header X-Auth-Reason giúp phân biệt.
-  if (res.status === 403 && s && (reason === "expired" || reason === "bad_token")) {
+  const retryAfter = res.headers.get("Retry-After");
+  const requestId = res.headers.get("X-Request-Id");
+
+  // Only clear active session when a real authenticated call fails with expired/bad_token
+  const isSimulatedAuth = omitAuth || tokenOverride !== null;
+  if (!isSimulatedAuth && res.status === 403 && s && (reason === "expired" || reason === "bad_token")) {
     session.clear();
     window.dispatchEvent(new Event("session-changed"));
   }
-  if (res.status === 204) return null;
+
   let data = null;
-  try {
-    data = await res.json();
-  } catch {
-    /* thân rỗng hoặc không phải JSON */
+  if (res.status !== 204) {
+    try {
+      data = await res.json();
+    } catch {
+      /* empty or non-JSON body */
+    }
   }
-  if (!res.ok) throw new ApiError(res.status, (data && data.error) || res.statusText, reason);
-  return data;
+
+  if (!silentVisualiser) {
+    emitPacketEvent({
+      phase: "done",
+      method,
+      path: fullPath,
+      status: res.status,
+      reason,
+      retryAfter,
+      requestId,
+      durationMs,
+    });
+  }
+
+  return {
+    ok: res.ok,
+    status: res.status,
+    statusText: res.statusText,
+    method,
+    path: fullPath,
+    reason,
+    retryAfter,
+    requestId,
+    durationMs,
+    data,
+  };
+}
+
+export async function api(path, opts = {}) {
+  const result = await apiProbe(path, opts);
+  if (!result.ok) {
+    throw new ApiError(
+      result.status,
+      (result.data && result.data.error) || result.statusText,
+      result.reason,
+      result.retryAfter
+    );
+  }
+  return result.data;
 }

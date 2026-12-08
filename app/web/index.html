@@ -3,59 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- CSP is also sent by nginx as an HTTP header; meta tag is kept for local dev (WEB_DIR). -->
+  <!-- CSP is also enforced by nginx via HTTP header; meta tag is kept for local dev (WEB_DIR). -->
   <meta http-equiv="Content-Security-Policy"
         content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://avatars.githubusercontent.com; frame-src 'self'; object-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'">
   <title>Vu Dinh Ngoc Bao — Research &amp; Engineering Portfolio</title>
+  <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Animated 3D Minecraft Shader Valley Background & Interactive Isometric Block Knowledge Graph -->
+  <!-- HD-2D Poetic Village Diorama Canvas (Three.js + Tilt-Shift DoF + Warm Lantern Bloom + Weather) -->
   <div class="world-bg" aria-hidden="true">
-    <canvas id="world" tabindex="-1" aria-label="Animated 3D Minecraft Shader valley and Knowledge Graph"></canvas>
+    <canvas id="world" tabindex="-1" aria-label="HD-2D poetic village diorama with lantern reflections, cottages, stone bridge, and weather"></canvas>
     <div class="world-veil"></div>
   </div>
 
-  <!-- Foreground Canvas Overlay for Frame Hover Animations (Voxel Flowers & Minecraft Blocks Blooming) -->
-  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
-
-  <!-- Transparent Glass Navigation Bar -->
+  <!-- Top Translucent Lantern-Glass Navigation Bar -->
   <header class="bar">
     <div class="bar-inner">
       <a href="#about" class="brand">
-        <h1>Vu Dinh Ngoc Bao <span>· HCMUS · Cloud &amp; AI</span></h1>
+        <h1>Vu Dinh Ngoc Bao <span>· Research &amp; Cloud</span></h1>
       </a>
       <span id="version" class="chip" hidden></span>
+      <span id="api-offline-badge" class="chip chip-amber" hidden>Cached Portfolio</span>
 
       <nav class="nav-links" aria-label="Section navigation">
         <a href="#about">About</a>
         <a href="#news">News</a>
         <a href="#papers">Publications</a>
         <a href="#projects">Projects</a>
-        <a href="#activities">Activities &amp; Vlog</a>
-        <a href="#experience">Experience &amp; CV</a>
+        <a href="#activities">Activities</a>
+        <a href="#experience">CV</a>
       </nav>
 
       <span class="spacer"></span>
 
-      <button id="btn-time" class="btn-ghost" type="button" title="Switch Shader lighting theme (Daylight / Sunset / Firefly Night)">🌌 Theme</button>
-      <button id="btn-scenic" class="btn-ghost" type="button" title="Temporarily hide cards to explore the interactive background">🕸️ World View</button>
+      <button id="btn-time" class="btn-ghost" type="button" title="Switch HD-2D atmosphere (Golden Sunset / Firefly Night / Cozy Rain / Crisp Morning)">🌅 Golden Sunset</button>
+      <button id="btn-rain" class="btn-ghost" type="button" title="Jump directly to Cozy Lantern Rain">🌧️ Rain</button>
+      <button id="btn-scenic" class="btn-ghost" type="button" title="Hide cards to admire the HD-2D village diorama">🏡 Diorama</button>
+      <button id="btn-lowpower" class="btn-ghost" type="button" aria-pressed="false" title="Toggle Eco / Low-Power mode (pauses background rendering)">⚡ Eco</button>
+      <button id="btn-console" class="btn terminal-btn" type="button" aria-expanded="false" aria-controls="rt-console" title="Open Live DevSecOps Console (Ctrl+`)">&gt;_ Console</button>
       <button id="btn-new" class="btn primary" type="button" hidden>+ New Paper</button>
 
       <span id="who" class="who" hidden>
-        <img id="who-avatar" alt="" width="22" height="22">
+        <img id="who-avatar" alt="Authenticated user avatar" width="22" height="22">
         <b id="who-name"></b>
         <small id="who-role"></small>
       </span>
-      <a id="btn-login" class="btn primary" href="/api/v1/auth/github/login" hidden>Sign in with GitHub</a>
-      <button id="btn-logout" class="btn-ghost" type="button" hidden>Sign out</button>
+      <a id="btn-login" class="btn primary" href="/api/v1/auth/github/login" hidden>GitHub Login</a>
+      <button id="btn-pw-login" class="btn-ghost" type="button" hidden>Login</button>
+      <button id="btn-logout" class="btn-ghost" type="button" hidden>Logout</button>
     </div>
   </header>
 
-  <!-- Main Academic & Engineering Portfolio Container -->
+  <!-- Main Poetic Academic & Engineering Portfolio Container -->
   <main id="portfolio-main" class="academic-container">
 
     <!-- =================================================================== -->
@@ -63,14 +66,14 @@
     <!-- =================================================================== -->
     <section id="about" class="frosted-section reveal">
       <div class="bio-layout">
-        <!-- Left Sidebar: Portrait, Affiliation & Academic Links -->
+        <!-- Left Sidebar: Portrait, Affiliation & Verified Links -->
         <aside class="bio-sidebar">
           <div class="portrait-frame">
             <img src="./assets/portrait.png" alt="Portrait of Vu Dinh Ngoc Bao">
           </div>
 
           <h2 class="scholar-name">Vu Dinh Ngoc Bao</h2>
-          <p class="scholar-title">B.S. in Information Technology (Honors Program) · Cloud, DevSecOps &amp; AI Privacy</p>
+          <p class="scholar-title">B.S. Honors in Information Technology · Cloud, DevSecOps &amp; AI Privacy</p>
           <p class="scholar-affil">🏛 VNU-HCM, University of Science (HCMUS) · GPA 3.81/4.0</p>
 
           <div class="scholar-links">
@@ -78,28 +81,47 @@
             <a href="https://github.com/chuitrai" target="_blank" rel="noopener noreferrer" class="s-link">💻 GitHub · chuitrai</a>
             <a href="https://www.linkedin.com/in/chuitrai29" target="_blank" rel="noopener noreferrer" class="s-link">🔗 LinkedIn · chuitrai29</a>
             <a href="https://www.tiktok.com/@banana_dancing_in_rain" target="_blank" rel="noopener noreferrer" class="s-link">🎬 TikTok · @banana_dancing_in_rain</a>
-            <a href="#papers" class="s-link">📄 Publications (Papers)</a>
-            <a href="#experience" class="s-link">📋 Curriculum Vitae (CV)</a>
+            <a href="#papers" class="s-link">📄 Publications &amp; PDFs</a>
+            <button id="hero-btn-console" class="s-link s-link-accent" type="button">&gt;_ Live DevSecOps Console (Ctrl+`)</button>
           </div>
         </aside>
 
-        <!-- Right Column: Biography, Research Interests & Education Summary -->
+        <!-- Right Column: Biography, Highlights & Education -->
         <div class="bio-content">
           <h2 class="section-heading">Biography</h2>
           <p>
-            Hi! I am <b>Vu Dinh Ngoc Bao</b>, a senior student in the <b>Bachelor of Information Technology (Honors / Talented Program)</b> at the <b>University of Science, VNU-HCM (HCMUS)</b> with a cumulative GPA of <b>3.81/4.0</b>. My work focuses on <b>Cloud-Native Infrastructure (Kubernetes, AWS, GCP)</b>, <b>CI/CD Pipeline Security (DevSecOps)</b>, <b>Privacy-Preserving AI / Graph RAG</b>, and <b>Scalable Backend Systems (Go, Python)</b>.
+            Hello! I am <b>Vu Dinh Ngoc Bao</b>, a senior student in the <b>Bachelor of Information Technology (Honors Program)</b> at the <b>University of Science, VNU-HCM (HCMUS)</b> with a cumulative GPA of <b>3.81/4.0</b>. My work bridges <b>Cloud-Native Infrastructure (Kubernetes, AWS, GCP)</b>, <b>CI/CD Pipeline Security (DevSecOps)</b>, <b>Privacy-Preserving AI / Graph RAG</b>, and <b>Scalable Backend Engineering (Go, Python)</b>.
           </p>
           <p>
-            I am the first author of two research papers submitted to <b>ACIIDS 2027</b> (investigating patient identifier leakage in Medical Graph RAG at <b>SELab — HCMUS</b>) and <b>IEEE ICC 2027</b> (measuring CI/CD egress-allowlist reachability during my research internship at the <b>Cyber Information Security Lab — National Chung Cheng University, Taiwan</b>). Previously, I worked as a <b>Backend Developer Intern at BAO Insure</b> and was a <b>Cloud Track Trainee at Viettel Digital Talent</b>. Outside the lab, I enjoy competing in hackathons and sharing tech/research stories on TikTok (<b>@banana_dancing_in_rain</b>).
+            I am the first author of two research papers submitted to <b>ACIIDS 2027</b> (investigating patient identifier leakage in Medical Graph RAG at <b>SELab — HCMUS</b>) and <b>IEEE ICC 2027</b> (measuring CI/CD egress-allowlist reachability during my summer research internship at the <b>Cyber Information Security Lab — National Chung Cheng University, Taiwan</b>). Previously, I worked as a <b>Backend Developer Intern at BAO Insure</b> and trained in the <b>Viettel Digital Talent (Cloud Track)</b> program.
           </p>
+
+          <div class="hero-metrics">
+            <div class="h-metric">
+              <b>3.81 / 4.0</b>
+              <span>Honors IT GPA (HCMUS)</span>
+            </div>
+            <div class="h-metric">
+              <b>2 First-Author</b>
+              <span>Papers (IEEE ICC &amp; ACIIDS '27)</span>
+            </div>
+            <div class="h-metric">
+              <b>7,137 Policies</b>
+              <span>CI/CD Allowlists Audited</span>
+            </div>
+            <div class="h-metric">
+              <b>Top 30 / 2,600+</b>
+              <span>Data For Life 2025 Award</span>
+            </div>
+          </div>
 
           <div class="bio-two-cols">
             <div>
-              <h3>Research Interests &amp; Focus</h3>
+              <h3>Research Interests</h3>
               <ul class="clean-list">
-                <li><b>CI/CD Security &amp; DevSecOps:</b> Egress allowlists on GitHub Actions &amp; Kubernetes, GitOps (ArgoCD), Helm, BuildKit.</li>
-                <li><b>Privacy-Preserving AI &amp; Graph RAG:</b> PII leakage analysis, graph-derived masking (P2q), provenance pruning (P4), LLMs &amp; NLP.</li>
-                <li><b>Cloud-Native &amp; Backend:</b> High-performance RESTful APIs (Go, Python), Docker, AWS &amp; GCP, Observability (Prometheus, Grafana, EFK).</li>
+                <li><b>CI/CD Security &amp; DevSecOps:</b> Egress allowlists on GitHub Actions &amp; Kubernetes, GitOps (ArgoCD), Helm, container hardening.</li>
+                <li><b>Privacy-Preserving AI &amp; Graph RAG:</b> PII leakage tracing, graph-derived masking (P2q), provenance pruning (P4), LLMs &amp; NLP.</li>
+                <li><b>Cloud-Native &amp; Backend:</b> Go 1.26 &amp; Python RESTful APIs, Docker, AWS &amp; GCP, Observability (Prometheus, Grafana, EFK).</li>
               </ul>
             </div>
 
@@ -111,8 +133,8 @@
                   <span>B.S. Honors Program in IT · GPA 3.81/4.0 · TOEIC 825 L&amp;R / 270 S&amp;W</span>
                 </li>
                 <li>
-                  <b>Scholarships &amp; Awards</b> (2025 – 2026)
-                  <span>2026 CCU/CoE International Internship · KMS Excellence 2025 · Viettel Digital Talent 2025 &amp; 2026</span>
+                  <b>Scholarships &amp; Fellowships</b> (2025 – 2026)
+                  <span>2026 CCU/CoE International Internship (Taiwan) · KMS Excellence 2025 · Viettel Digital Talent 2025 &amp; 2026</span>
                 </li>
               </ul>
             </div>
@@ -122,39 +144,39 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- 2. NEWS & HIGHLIGHTS                                                -->
+    <!-- 2. NEWS & MILESTONES                                                -->
     <!-- =================================================================== -->
     <section id="news" class="frosted-section reveal">
-      <h2 class="section-heading">News &amp; Highlights</h2>
+      <h2 class="section-heading">News &amp; Milestones</h2>
       <ul class="academic-news-list">
         <li>
           <span class="news-date">11 / 2026</span>
           <div class="news-body">
-            Completed first-author research paper <b>"Graph-Derived Controls for Patient Identifier Leakage in Medical Graph RAG"</b> with <b>SELab — HCMUS</b>, proposing <b>P2q</b> and <b>P4</b> controls that lower patient-naming leakage to 1.2% and eliminate patient-diagnosis linkage (0%) without query-time detection models (submitted to <b>ACIIDS 2027</b>).
+            Completed first-author paper <b>"Graph-Derived Controls for Patient Identifier Leakage in Medical Graph RAG"</b> at <b>SELab — HCMUS</b>, introducing <b>P2q</b> and <b>P4</b> controls that lower patient-naming leakage to 1.2% and eliminate patient-diagnosis linkage (0%) without query-time detection models (submitted to <b>ACIIDS 2027</b>).
           </div>
         </li>
         <li>
           <span class="news-date">10 / 2026</span>
           <div class="news-body">
-            Completed my summer research internship at the <b>Cyber Information Security Lab — National Chung Cheng University (Taiwan)</b> and submitted <b>"Measuring Egress-Allowlist Reachability in GitHub Actions from Multi-Source CI Data" (EgressGap)</b> with Assoc. Prof. Van-Linh Nguyen to <b>IEEE ICC 2027 (SAC-BigData)</b>.
+            Completed summer research internship at the <b>Cyber Information Security Lab — National Chung Cheng University (Taiwan)</b> and submitted first-author paper <b>"Measuring Egress-Allowlist Reachability in GitHub Actions from Multi-Source CI Data" (EgressGap)</b> with Assoc. Prof. Van-Linh Nguyen to <b>IEEE ICC 2027 (SAC-BigData)</b>.
           </div>
         </li>
         <li>
           <span class="news-date">07 / 2026</span>
           <div class="news-body">
-            Completed <b>Backend Developer Internship at BAO Insure (InsurTech)</b>: engineered secure RESTful APIs &amp; middleware, multi-schema MySQL transaction logging, Docker deployment pipelines, and deployed Huly on <b>Google Cloud Platform (GCP)</b>.
+            Completed <b>Backend Developer Internship at BAO Insure (InsurTech)</b>: built secure RESTful APIs &amp; middleware, multi-schema MySQL transaction logging, Docker deployment pipelines, and deployed Huly on <b>Google Cloud Platform (GCP)</b>.
           </div>
         </li>
         <li>
           <span class="news-date">2025 – 2026</span>
           <div class="news-body">
-            Received the <b>KMS Excellence Scholarship 2025</b>, the <b>Accelerate Vietnam Digital Talent Scholarship (Viettel)</b>, and won the <b>Promising Award (Top 30 / 2,600+ teams)</b> at the <b>Data For Life 2025</b> international competition (Ministry of Public Security) with <b>AquaSafe</b>.
+            Awarded the <b>KMS Excellence Scholarship 2025</b>, the <b>Accelerate Vietnam Digital Talent Scholarship (Viettel)</b>, and won the <b>Promising Award (Top 30 / 2,600+ teams)</b> at <b>Data For Life 2025</b> (Ministry of Public Security) with <b>AquaSafe</b>.
           </div>
         </li>
         <li>
           <span class="news-date">2024</span>
           <div class="news-body">
-            <b>Finalist</b> at <b>The 5th AI Challenge Ho Chi Minh City 2024</b> (theme: <i>"Event retrieval from visual data"</i>); competed in the <b>ICPC Southern Provincial Round 2024</b> and <b>NET Challenge 2024</b> (UIT - VNU-HCM).
+            <b>Finalist</b> at <b>The 5th AI Challenge Ho Chi Minh City 2024</b> (<i>"Event retrieval from visual data"</i>); competed in the <b>ICPC Southern Provincial Round 2024</b> and <b>NET Challenge 2024</b> (UIT - VNU-HCM).
           </div>
         </li>
       </ul>
@@ -167,15 +189,19 @@
       <div class="section-head-row">
         <div>
           <h2 class="section-heading">Selected Publications &amp; Technical Reports</h2>
-          <p class="section-sub">Research papers and technical reports with embedded full-text PDF viewer, GitHub repositories, and academic discussions.</p>
+          <p class="section-sub">Click any publication to read the embedded full-text PDF, browse its repository README, or join the discussion.</p>
         </div>
         <p id="stats" class="stats-badge" aria-live="polite"></p>
       </div>
 
       <div class="toolbar">
-        <input id="q" type="search" maxlength="100" placeholder="Search publications by title, keyword, or abstract..." aria-label="Search papers">
+        <input id="q" type="search" maxlength="100" placeholder="Search publications by title, keyword, or abstract..." aria-label="Search publications">
+        <select id="sort-select" class="sort-select" aria-label="Sort publications">
+          <option value="new">Sort: Newest</option>
+          <option value="views">Sort: Most Read</option>
+        </select>
       </div>
-      <div id="tags" class="tag-filter" aria-label="Filter by keyword"></div>
+      <div id="tags" class="tag-filter" aria-label="Filter by keyword tag"></div>
       <ol id="list" class="pub-list" aria-label="List of publications"></ol>
     </section>
 
@@ -184,19 +210,19 @@
     <!-- =================================================================== -->
     <section id="projects" class="frosted-section reveal">
       <h2 class="section-heading">Featured Research &amp; Engineering Projects</h2>
-      <p class="section-sub">Research frameworks, cloud-native platforms, and applied AI systems built and evaluated in real environments.</p>
+      <p class="section-sub">Security measurement pipelines, cloud-native platforms, and applied AI systems built and evaluated on real workloads.</p>
 
       <div class="academic-item-list">
         <!-- Project 0: GraphRAG Privacy (ACIIDS 2027) -->
         <article class="academic-row">
           <div class="row-thumb">
-            <img src="./assets/graphrag-overview.png" alt="Graph-Derived Controls for Patient Identifier Leakage in Medical Graph RAG (P2q / P4)">
+            <img src="./assets/graphrag-overview.png" alt="Architecture diagram of Graph-Derived Controls for Patient Identifier Leakage in Medical Graph RAG">
           </div>
           <div class="row-body">
             <h3>Graph-Derived Controls for Patient Identifier Leakage in Medical Graph RAG</h3>
             <p class="row-authors"><b>Role:</b> First Author · <b>Lab:</b> SELab — University of Science, VNU-HCM · <b>Venue:</b> ACIIDS 2027</p>
             <p class="row-desc">
-              Measured stage-by-stage PII leakage across LightRAG and Plain RAG on medical dialogues using synthetic canary patients. Designed <b>P2q</b> (graph-derived person dictionary + age coarsening, filtering contexts in 33 ms) and <b>P4</b> (provenance document pruning + per-query ID hashing), reducing patient-diagnosis linkage and cited-ID join attacks to <b>0%</b>.
+              Traced stage-by-stage PII leakage across LightRAG and Plain RAG on medical dialogues using synthetic canary patients. Engineered <b>P2q</b> (graph-derived person dictionary + age coarsening, filtering contexts in 33 ms) and <b>P4</b> (provenance document pruning + per-query ID hashing), reducing patient-diagnosis linkage and cited-ID join attacks to <b>0%</b>.
             </p>
             <div class="tags">
               <span>Graph RAG</span><span>LightRAG</span><span>Privacy-Preserving AI</span><span>ACIIDS 2027</span>
@@ -207,13 +233,13 @@
         <!-- Project 1: EgressGap (CCU Taiwan / IEEE ICC 2027) -->
         <article class="academic-row">
           <div class="row-thumb">
-            <img src="./assets/egressgap-overview.png" alt="Measuring Egress-Allowlist Reachability in GitHub Actions (EgressGap)">
+            <img src="./assets/egressgap-overview.png" alt="Pipeline diagram of EgressGap measuring Egress-Allowlist Reachability in GitHub Actions">
           </div>
           <div class="row-body">
             <h3>EgressGap — Measuring Egress-Allowlist Reachability in GitHub Actions</h3>
             <p class="row-authors"><b>Role:</b> First Author · <b>Lab:</b> Cyber Information Security Lab, CCU (Taiwan) · <a href="https://github.com/chuitrai/EgressGap" target="_blank" rel="noopener noreferrer">github.com/chuitrai/EgressGap</a></p>
             <p class="row-desc">
-              Analyzed 7,137 enforcing Harden-Runner allowlists across 1,358 public GitHub Actions repositories by fusing workflow static rules, IP co-tenancy/abuse catalogs, and public CI DNS logs. Demonstrated that 56.7% of policies admit co-tenant or exfiltration channels and static tightening breaks 98.4% of builds (submitted to <b>IEEE ICC 2027</b>).
+              Audited 7,137 enforcing Harden-Runner allowlists across 1,358 public GitHub Actions repositories by fusing workflow static rules, IP co-tenancy/abuse catalogs, and public CI DNS logs. Proved that 56.7% of policies admit co-tenant or exfiltration channels and static tightening breaks 98.4% of builds (submitted to <b>IEEE ICC 2027</b>).
             </p>
             <div class="tags">
               <span>CI/CD Security</span><span>GitHub Actions</span><span>Network Measurement</span><span>IEEE ICC 2027</span>
@@ -224,13 +250,13 @@
         <!-- Project 2: AquaSafe (Data For Life 2025) -->
         <article class="academic-row">
           <div class="row-thumb">
-            <img class="photo" src="./assets/data4life.jpg" alt="AquaSafe team at Data For Life 2025">
+            <img class="photo" src="./assets/data4life.jpg" alt="AquaSafe team receiving the Promising Award at Data For Life 2025">
           </div>
           <div class="row-body">
             <h3>AquaSafe — Interactive Flood Severity Map &amp; Real-Time Prediction</h3>
             <p class="row-authors"><b>Award:</b> Promising Award (Top 30 / 2,600+ teams) · Data For Life 2025 (Ministry of Public Security) · <a href="https://github.com/chuitrai/AquaSafe_FE" target="_blank" rel="noopener noreferrer">github.com/chuitrai/AquaSafe_FE</a></p>
             <p class="row-desc">
-              Developed a web-based geospatial mapping platform visualizing real-time flood severity levels and predictive alerts to assist citizen safety and disaster response, winning a Promising Award among over 2,600 international entries.
+              Built a geospatial web mapping platform visualizing real-time flood severity levels and predictive warnings to support citizen safety and emergency response, earning a Promising Award among over 2,600 international entries.
             </p>
             <div class="tags">
               <span>React</span><span>GIS / Web Map</span><span>Data For Life 2025</span><span>Promising Award</span>
@@ -241,26 +267,26 @@
         <!-- Project 3: Viettel Digital Talent Cloud-Native Platform -->
         <article class="academic-row">
           <div class="row-thumb">
-            <svg viewBox="0 0 220 140" role="img" aria-label="Kubernetes & GitOps Architecture">
-              <rect width="220" height="140" rx="8" fill="#f1f5f9"/>
-              <rect x="14" y="16" width="192" height="108" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
-              <rect x="26" y="32" width="52" height="32" rx="4" fill="#dceefb" stroke="#3b82f6"/>
-              <text x="33" y="52" fill="#1e3a8a" font-family="sans-serif" font-weight="bold" font-size="9.5">Jenkins</text>
-              <line x1="78" y1="48" x2="96" y2="48" stroke="#64748b" stroke-width="2"/>
-              <rect x="96" y="32" width="52" height="32" rx="4" fill="#d1fae5" stroke="#10b981"/>
-              <text x="103" y="52" fill="#065f46" font-family="sans-serif" font-weight="bold" font-size="9.5">ArgoCD</text>
-              <line x1="148" y1="48" x2="164" y2="48" stroke="#64748b" stroke-width="2"/>
-              <rect x="164" y="32" width="32" height="32" rx="4" fill="#fef3c7" stroke="#d97706"/>
-              <text x="170" y="52" fill="#92400e" font-family="sans-serif" font-weight="bold" font-size="9.5">K8s</text>
-              <text x="26" y="92" fill="#334155" font-family="monospace" font-size="9.5">Kubeadm · Ansible · Helm</text>
-              <text x="26" y="108" fill="#0f766e" font-family="monospace" font-size="9.5">Prometheus · Grafana · EFK</text>
+            <svg viewBox="0 0 220 140" role="img" aria-label="Kubernetes and GitOps Pipeline Architecture">
+              <rect width="220" height="140" rx="8" fill="#1c1926"/>
+              <rect x="12" y="14" width="196" height="112" rx="6" fill="#252134" stroke="#574b60"/>
+              <rect x="24" y="30" width="52" height="32" rx="4" fill="#3b2820" stroke="#f59e0b"/>
+              <text x="31" y="50" fill="#fcd34d" font-family="monospace" font-weight="bold" font-size="9.5">Jenkins</text>
+              <line x1="76" y1="46" x2="94" y2="46" stroke="#fbbf24" stroke-width="2"/>
+              <rect x="94" y="30" width="52" height="32" rx="4" fill="#1e352f" stroke="#34d399"/>
+              <text x="100" y="50" fill="#6ee7b7" font-family="monospace" font-weight="bold" font-size="9.5">ArgoCD</text>
+              <line x1="146" y1="46" x2="162" y2="46" stroke="#fbbf24" stroke-width="2"/>
+              <rect x="162" y="30" width="34" height="32" rx="4" fill="#1e293b" stroke="#38bdf8"/>
+              <text x="168" y="50" fill="#7dd3fc" font-family="monospace" font-weight="bold" font-size="9.5">K8s</text>
+              <text x="24" y="90" fill="#f8fafc" font-family="monospace" font-size="9.5">Kubeadm · Ansible · Helm</text>
+              <text x="24" y="108" fill="#fbbf24" font-family="monospace" font-size="9.5">Prometheus · Grafana · EFK</text>
             </svg>
           </div>
           <div class="row-body">
             <h3>Cloud-Native Application Deployment &amp; Observability Platform</h3>
             <p class="row-authors"><b>Program:</b> Viettel Digital Talent Project · <a href="https://github.com/chuitrai/VDT_Final_Project" target="_blank" rel="noopener noreferrer">github.com/chuitrai/VDT_Final_Project</a></p>
             <p class="row-desc">
-              Automated Kubernetes cluster provisioning using Kubeadm, Vagrant, and Ansible; built production-grade Jenkins CI/CD pipelines and multi-source Helm + ArgoCD GitOps workflows with end-to-end Prometheus, Grafana, and EFK Stack observability.
+              Automated Kubernetes cluster provisioning using Kubeadm, Vagrant, and Ansible; built Jenkins CI/CD pipelines and multi-source Helm + ArgoCD GitOps delivery with Prometheus, Grafana, and EFK Stack observability.
             </p>
             <div class="tags">
               <span>Kubernetes</span><span>Helm</span><span>ArgoCD GitOps</span><span>Ansible</span><span>Prometheus &amp; EFK</span>
@@ -268,28 +294,28 @@
           </div>
         </article>
 
-        <!-- Project 4: AIC Challenge & Proxy Server -->
+        <!-- Project 4: Paper Blocks & AIC Challenge & Proxy Server -->
         <article class="academic-row">
           <div class="row-thumb">
-            <svg viewBox="0 0 220 140" role="img" aria-label="AIC Challenge Video Retrieval">
-              <rect width="220" height="140" rx="8" fill="#f3efe6"/>
-              <rect x="14" y="16" width="192" height="108" rx="6" fill="#ffffff" stroke="#d6cfc2"/>
-              <rect x="26" y="30" width="76" height="44" rx="4" fill="#e6dfd3" stroke="#8c7a6b"/>
-              <text x="36" y="56" fill="#4a3b2c" font-family="sans-serif" font-weight="bold" font-size="10">TransNet</text>
-              <rect x="112" y="30" width="80" height="44" rx="4" fill="#dce8ec" stroke="#5b828e"/>
-              <text x="128" y="56" fill="#2c4c56" font-family="sans-serif" font-weight="bold" font-size="10">FAISS</text>
-              <text x="26" y="96" fill="#334155" font-family="monospace" font-size="9.5">AI Challenge HCMC 2024</text>
-              <text x="26" y="112" fill="#0f766e" font-family="monospace" font-size="9.5">Finalist · Multimodal Search</text>
+            <svg viewBox="0 0 220 140" role="img" aria-label="Paper Blocks Go 1.26 and Multimodal Video Retrieval">
+              <rect width="220" height="140" rx="8" fill="#1c1926"/>
+              <rect x="12" y="14" width="196" height="112" rx="6" fill="#252134" stroke="#574b60"/>
+              <rect x="24" y="28" width="80" height="44" rx="4" fill="#3b2820" stroke="#fbbf24"/>
+              <text x="32" y="54" fill="#fde68a" font-family="monospace" font-weight="bold" font-size="10">Go 1.26 API</text>
+              <rect x="114" y="28" width="82" height="44" rx="4" fill="#1e293b" stroke="#38bdf8"/>
+              <text x="122" y="54" fill="#7dd3fc" font-family="monospace" font-weight="bold" font-size="10">HD-2D WebGL</text>
+              <text x="24" y="94" fill="#f8fafc" font-family="monospace" font-size="9.5">SQLite WAL · OAuth2 state</text>
+              <text x="24" y="110" fill="#fbbf24" font-family="monospace" font-size="9.5">Tilt-Shift · Bloom Shader</text>
             </svg>
           </div>
           <div class="row-body">
-            <h3>Large-Scale Multimodal Video Retrieval (AIC 2024) &amp; C++ Proxy Server</h3>
-            <p class="row-authors"><b>Repositories:</b> <a href="https://github.com/chuitrai/AIC_Challenge" target="_blank" rel="noopener noreferrer">AIC_Challenge</a> · <a href="https://github.com/chuitrai/Proxy_server" target="_blank" rel="noopener noreferrer">Proxy_server</a> · <a href="https://github.com/chuitrai/paper-blocks" target="_blank" rel="noopener noreferrer">paper-blocks</a></p>
+            <h3>Paper Blocks Portfolio, Multimodal Video Retrieval (AIC '24) &amp; C++ Proxy</h3>
+            <p class="row-authors"><b>Repositories:</b> <a href="https://github.com/chuitrai/paper-blocks" target="_blank" rel="noopener noreferrer">paper-blocks</a> · <a href="https://github.com/chuitrai/AIC_Challenge" target="_blank" rel="noopener noreferrer">AIC_Challenge</a> · <a href="https://github.com/chuitrai/Proxy_server" target="_blank" rel="noopener noreferrer">Proxy_server</a></p>
             <p class="row-desc">
-              Engineered a text-to-video and image-to-video retrieval system (TransNet keyframe extraction + FAISS vector search + Streamlit) that reached the <b>Final Round of AI Challenge HCMC 2024</b>; implemented a multithreaded HTTP/HTTPS Proxy Server from scratch in C++; and built <b>Paper Blocks</b> (Go 1.24 + SQLite WAL).
+              Built <b>Paper Blocks</b> with <b>Go 1.26</b>, pure-Go SQLite WAL, <b>GitHub OAuth 2.0 with state cookie</b>, strict CSP, and an HD-2D WebGL diorama engine; engineered a TransNet + FAISS video search system (<b>Finalist, AI Challenge HCMC 2024</b>); and wrote an HTTP/HTTPS Proxy Server in C++.
             </p>
             <div class="tags">
-              <span>Python</span><span>TransNet &amp; FAISS</span><span>C++ Sockets</span><span>Go 1.24</span><span>SQLite WAL</span>
+              <span>Go 1.26</span><span>SQLite WAL</span><span>OAuth 2.0 State</span><span>TransNet &amp; FAISS</span><span>C++ Sockets</span>
             </div>
           </div>
         </article>
@@ -297,19 +323,19 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- 5. ACADEMIC ACTIVITIES, COMPETITIONS & CREATIVE MEDIA (TIKTOK/VLOG) -->
+    <!-- 5. ACADEMIC ACTIVITIES, COMPETITIONS & CREATIVE MEDIA               -->
     <!-- =================================================================== -->
     <section id="activities" class="frosted-section reveal">
       <div class="section-head-row">
         <div>
-          <h2 class="section-heading">Academic Activities, Competitions &amp; Creative Media (Vlog / TikTok)</h2>
-          <p class="section-sub">Highlights from international research internships, hackathons, student leadership, and short-form tech storytelling.</p>
+          <h2 class="section-heading">Activities, Competitions &amp; Creative Corner</h2>
+          <p class="section-sub">International research fellowships, national hackathons, community leadership, and short-form engineering vlogs.</p>
         </div>
 
         <div class="filter-pills" role="tablist" aria-label="Filter activities">
           <button class="f-pill on" data-media="all" type="button">All</button>
-          <button class="f-pill" data-media="event" type="button">🏛 Research &amp; Competitions</button>
-          <button class="f-pill" data-media="vlog" type="button">🎬 Video Vlog &amp; TikTok</button>
+          <button class="f-pill" data-media="event" type="button">🏛 Research &amp; Hackathons</button>
+          <button class="f-pill" data-media="vlog" type="button">🎬 Vlog &amp; TikTok</button>
         </div>
       </div>
 
@@ -317,19 +343,19 @@
         <!-- Activity 1: CCU Taiwan -->
         <article class="media-card" data-category="event">
           <div class="media-thumb">
-            <img src="./assets/teep-taiwan.jpg" alt="Research Internship at National Chung Cheng University, Taiwan">
+            <img src="./assets/teep-taiwan.jpg" alt="Vu Dinh Ngoc Bao during research internship at National Chung Cheng University, Taiwan">
             <span class="media-badge">International Research · TEEP 2026</span>
           </div>
           <div class="media-info">
             <h3>Research Internship at National Chung Cheng University (Taiwan)</h3>
-            <p>Awarded the 2026 CCU/CoE International Internship Scholarship (TEEP) at the Cyber Information Security Lab, researching CI/CD egress-allowlist security with Assoc. Prof. Van-Linh Nguyen (submitted to IEEE ICC 2027).</p>
+            <p>Awarded the 2026 CCU/CoE International Internship Scholarship at the Cyber Information Security Lab, researching CI/CD egress-allowlist reachability with Assoc. Prof. Van-Linh Nguyen (submitted to IEEE ICC 2027).</p>
           </div>
         </article>
 
         <!-- Activity 2: Data For Life & AI Challenge & ICPC -->
         <article class="media-card" data-category="event">
           <div class="media-thumb">
-            <img src="./assets/data4life.jpg" alt="Promising Award at Data For Life 2025">
+            <img src="./assets/data4life.jpg" alt="Receiving the Promising Award at Data For Life 2025">
             <span class="media-badge">Promising Award · Data For Life 2025</span>
           </div>
           <div class="media-info">
@@ -341,42 +367,42 @@
         <!-- Activity 3: Viettel Digital Talent & Community -->
         <article class="media-card" data-category="event">
           <div class="media-thumb">
-            <svg viewBox="0 0 360 200" role="img" aria-label="Viettel Digital Talent & Community">
-              <rect width="360" height="200" fill="#e5ece6"/>
-              <rect x="18" y="18" width="324" height="164" rx="8" fill="#ffffff" stroke="#c5d6c8"/>
-              <rect x="34" y="34" width="142" height="24" rx="4" fill="#2f5e4e"/>
-              <text x="44" y="50" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="10">TALENT &amp; COMMUNITY</text>
-              <text x="34" y="88" fill="#1e293b" font-family="serif" font-weight="bold" font-size="17.5">Viettel Talent &amp; Leadership</text>
-              <text x="34" y="114" fill="#475569" font-family="sans-serif" font-size="12.5">Advanced Youth Title 2025 · Vice Class Monitor</text>
-              <text x="34" y="152" fill="#2f5e4e" font-family="monospace" font-size="11.5">🩸 5× Blood Donor · Tutor since Freshman Year</text>
+            <svg viewBox="0 0 360 200" role="img" aria-label="Viettel Digital Talent and HCMUS Student Leadership">
+              <rect width="360" height="200" fill="#1c1824"/>
+              <rect x="16" y="16" width="328" height="168" rx="8" fill="#262030" stroke="#574b60"/>
+              <rect x="32" y="32" width="154" height="24" rx="4" fill="#3b2820" stroke="#fbbf24"/>
+              <text x="42" y="48" fill="#fde68a" font-family="monospace" font-weight="bold" font-size="10">TALENT &amp; LEADERSHIP</text>
+              <text x="32" y="86" fill="#fefaf2" font-family="sans-serif" font-weight="bold" font-size="17">Viettel Talent &amp; HCMUS Community</text>
+              <text x="32" y="114" fill="#cbd5e1" font-family="sans-serif" font-size="12.5">Advanced Youth Title 2025 · Vice Class Monitor</text>
+              <text x="32" y="152" fill="#fbbf24" font-family="monospace" font-size="11.5">🩸 5× Voluntary Blood Donor · Peer Tutor</text>
             </svg>
             <span class="media-badge">Leadership &amp; Community · 2023–2026</span>
           </div>
           <div class="media-info">
             <h3>Viettel Digital Talent &amp; HCMUS Student Community</h3>
-            <p>Cloud Track Trainee at Viettel Digital Talent (2024–2026), Vice Class Monitor for Academic Affairs (Certificate of Excellent Completion), "Advanced Youth Following Uncle Ho's Example 2025" in research &amp; learning, and 5-time voluntary blood donor.</p>
+            <p>Cloud Track Trainee at Viettel Digital Talent (2024–2026), Vice Class Monitor for Academic Affairs (Certificate of Excellent Completion), "Advanced Youth Following Uncle Ho's Example 2025", and 5-time voluntary blood donor.</p>
           </div>
         </article>
 
         <!-- Vlog / TikTok -->
         <article class="media-card" data-category="vlog">
           <div class="media-thumb">
-            <svg viewBox="0 0 360 200" role="img" aria-label="Tech Vlog & TikTok">
-              <rect width="360" height="200" fill="#f0e8df"/>
-              <rect x="18" y="18" width="324" height="164" rx="8" fill="#ffffff" stroke="#d8c8b8"/>
-              <circle cx="300" cy="100" r="26" fill="#8c5332"/>
-              <polygon points="294,88 294,112 314,100" fill="#ffffff"/>
-              <rect x="34" y="34" width="120" height="24" rx="4" fill="#8c5332"/>
-              <text x="44" y="50" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="10">🎬 VLOG &amp; TIKTOK</text>
-              <text x="34" y="88" fill="#1e293b" font-family="serif" font-weight="bold" font-size="17.5">Research &amp; Life Vlogs</text>
-              <text x="34" y="114" fill="#475569" font-family="sans-serif" font-size="12.5">Taiwan Internship, Hackathons &amp; Cloud/AI</text>
-              <text x="34" y="152" fill="#8c5332" font-family="monospace" font-size="11.5">▶ @banana_dancing_in_rain</text>
+            <svg viewBox="0 0 360 200" role="img" aria-label="Creative Tech Vlog and TikTok Channel">
+              <rect width="360" height="200" fill="#1c1824"/>
+              <rect x="16" y="16" width="328" height="168" rx="8" fill="#262030" stroke="#574b60"/>
+              <circle cx="300" cy="100" r="26" fill="#3b2820" stroke="#fbbf24" stroke-width="1.5"/>
+              <polygon points="294,88 294,112 314,100" fill="#fbbf24"/>
+              <rect x="32" y="32" width="132" height="24" rx="4" fill="#31203b" stroke="#c084fc"/>
+              <text x="42" y="48" fill="#e9d5ff" font-family="monospace" font-weight="bold" font-size="10">🎬 VLOG &amp; TIKTOK</text>
+              <text x="32" y="86" fill="#fefaf2" font-family="sans-serif" font-weight="bold" font-size="17">Research &amp; Life Vlogs</text>
+              <text x="32" y="114" fill="#cbd5e1" font-family="sans-serif" font-size="12.5">Taiwan Internship, Hackathons &amp; Cloud/AI</text>
+              <text x="32" y="152" fill="#fbbf24" font-family="monospace" font-size="11.5">▶ @banana_dancing_in_rain</text>
             </svg>
-            <span class="media-badge">Video Vlog &amp; TikTok</span>
+            <span class="media-badge">Creative Corner · TikTok</span>
           </div>
           <div class="media-info">
             <h3>Creative Corner: Tech Vlog &amp; TikTok (<a href="https://www.tiktok.com/@banana_dancing_in_rain" target="_blank" rel="noopener noreferrer">@banana_dancing_in_rain</a>)</h3>
-            <p>Documenting my international research internship in Taiwan, behind-the-scenes hackathon moments, and approachable insights on Cloud-Native, Kubernetes &amp; AI/CI-CD security.</p>
+            <p>Sharing stories from my research internship in Taiwan, hackathon sprints, and visual explanations of Cloud-Native, Kubernetes &amp; AI/CI-CD security.</p>
             <div class="media-links">
               <a href="https://www.tiktok.com/@banana_dancing_in_rain/video/7653198068262767879" target="_blank" rel="noopener noreferrer">▶ Featured Video #1</a>
               <a href="https://www.tiktok.com/@banana_dancing_in_rain/photo/7699641199908392200" target="_blank" rel="noopener noreferrer">📸 Featured Post #2</a>
@@ -390,21 +416,21 @@
     <!-- 6. EXPERIENCE, EDUCATION & TECHNICAL SKILLS (CV SUMMARY)            -->
     <!-- =================================================================== -->
     <section id="experience" class="frosted-section reveal">
-      <h2 class="section-heading">Experience, Education &amp; Technical Skills (CV Summary)</h2>
+      <h2 class="section-heading">Experience, Education &amp; Technical Skills</h2>
 
       <div class="cv-grid">
         <div>
-          <h3 class="cv-sub">Research &amp; Industry Experience</h3>
+          <h3 class="cv-sub">Research &amp; Industry Timeline</h3>
           <div class="cv-timeline">
             <div class="cv-item">
               <div class="cv-period">07/2026 — 09/2026</div>
               <h4>Research Intern · Cyber Information Security Lab, CCU (Taiwan)</h4>
-              <p>Investigated egress allowlists in CI/CD pipelines (GitHub Actions, Kubernetes), measured residual data reachability across 7,137 policies, and co-authored a first-author paper submitted to <b>IEEE ICC 2027</b> with Assoc. Prof. Van-Linh Nguyen.</p>
+              <p>Audited egress allowlists in CI/CD pipelines (GitHub Actions, Kubernetes), measured residual data reachability across 7,137 policies, and wrote a first-author paper submitted to <b>IEEE ICC 2027</b> with Assoc. Prof. Van-Linh Nguyen.</p>
             </div>
             <div class="cv-item">
               <div class="cv-period">10/2025 — 07/2026</div>
               <h4>Backend Developer Intern · BAO Insure (InsurTech Startup)</h4>
-              <p>Built RESTful APIs &amp; authentication/logging middleware for cross-system integrations, managed cross-schema MySQL transaction logging, containerized multi-environment releases with Docker, and customized/deployed Huly on Google Cloud Platform (GCP).</p>
+              <p>Engineered RESTful APIs &amp; authentication/logging middleware for cross-system integrations, managed multi-schema MySQL transaction logging, containerized releases with Docker, and deployed Huly on Google Cloud Platform (GCP).</p>
             </div>
             <div class="cv-item">
               <div class="cv-period">2024 — 2026</div>
@@ -423,7 +449,7 @@
           <h3 class="cv-sub">Technical Skills &amp; Certifications</h3>
           <dl class="skills-table">
             <dt>Languages &amp; Backend Frameworks</dt>
-            <dd>Go (Golang), Python, C++, Java, JavaScript, SQL · Gin, Flask, React, Microservices, RESTful APIs, OOP.</dd>
+            <dd>Go (Go 1.26), Python, C++, Java, JavaScript (ES6+), SQL · Gin, Flask, React, Microservices, RESTful APIs, OOP.</dd>
 
             <dt>DevOps, Cloud &amp; CI/CD Security</dt>
             <dd>AWS, GCP (GKE, BigQuery, Pub/Sub), Kubernetes, Helm, ArgoCD, Jenkins, Docker, Ansible, Terraform, Egress Filtering &amp; Hardening.</dd>
@@ -438,18 +464,84 @@
       </div>
 
       <footer class="academic-footer">
-        <span>© 2026 Vu Dinh Ngoc Bao · HCMUS · Living 3D Minecraft Shader &amp; Knowledge Graph</span>
+        <span>© 2026 Vu Dinh Ngoc Bao · HCMUS · HD-2D Poetic Village Diorama</span>
         <a href="#about">↑ Back to top</a>
       </footer>
     </section>
 
   </main>
 
-  <!-- Paper Detail Modal -->
+  <!-- ===================================================================== -->
+  <!-- DOCKED DEVSECOPS / RED-TEAM CONSOLE (Toggle with Button or Ctrl+`)    -->
+  <!-- ===================================================================== -->
+  <aside id="rt-console" class="rt-console" aria-label="DevSecOps Red-Team Console" hidden>
+    <header class="rt-head">
+      <div class="rt-title-group">
+        <span class="rt-dot"></span>
+        <h2>DEVSECOPS CONSOLE // LIVE API DEFENCE PROBE</h2>
+        <div class="pkt-diagram" id="pkt-diagram" aria-label="Live API packet telemetry">
+          <span class="pkt-node">Browser</span>
+          <span class="pkt-wire"><i id="pkt-dot-1" class="pkt-dot"></i></span>
+          <span class="pkt-node">Nginx</span>
+          <span class="pkt-wire"><i id="pkt-dot-2" class="pkt-dot"></i></span>
+          <span class="pkt-node">Go 1.26</span>
+          <span id="pkt-status" class="pkt-chip pkt-idle">STANDBY</span>
+          <span id="pkt-meta" class="pkt-meta"></span>
+        </div>
+      </div>
+      <div class="rt-actions">
+        <button id="rt-demo" class="btn primary rt-btn-sm" type="button" title="Run automated walkthrough of commands and live attacks">▶ Demo Script</button>
+        <button id="rt-clear" class="btn-ghost rt-btn-sm" type="button">Clear</button>
+        <button id="rt-close" class="btn-ghost rt-btn-sm" type="button" aria-label="Close Console">✕ Esc</button>
+      </div>
+    </header>
+
+    <!-- Quick Preset Command Chips -->
+    <div class="rt-presets" aria-label="Quick console commands">
+      <button type="button" class="rt-chip" data-cmd="help">help</button>
+      <button type="button" class="rt-chip" data-cmd="weather rain">weather rain</button>
+      <button type="button" class="rt-chip" data-cmd="weather night">weather night</button>
+      <button type="button" class="rt-chip" data-cmd="weather sunset">weather sunset</button>
+      <button type="button" class="rt-chip" data-cmd="whoami">whoami</button>
+      <button type="button" class="rt-chip" data-cmd="status">status</button>
+      <button type="button" class="rt-chip rt-chip-atk" data-cmd="attack no-token">attack no-token (403)</button>
+      <button type="button" class="rt-chip rt-chip-atk" data-cmd="attack forged-jwt">attack forged-jwt (403)</button>
+      <button type="button" class="rt-chip rt-chip-atk" data-cmd="attack privilege">attack privilege (403)</button>
+      <button type="button" class="rt-chip rt-chip-warn" data-cmd="attack flood">attack flood (409)</button>
+      <button type="button" class="rt-chip rt-chip-warn" data-cmd="attack replay-view">attack replay-view (409)</button>
+      <button type="button" class="rt-chip rt-chip-atk" data-cmd="attack xss">attack xss (CSP)</button>
+    </div>
+
+    <!-- Console Log Output (ARIA live region) -->
+    <div id="rt-output" class="rt-output" role="log" aria-live="polite" tabindex="0"></div>
+
+    <!-- Inert XSS Sandbox Panel -->
+    <div id="rt-xss-sandbox" class="rt-xss-sandbox" hidden>
+      <div class="rt-xss-head">
+        <b>INERT XSS SANDBOX // DOM textContent VERIFICATION</b>
+        <button id="rt-xss-close" class="btn-ghost rt-btn-sm" type="button">Dismiss</button>
+      </div>
+      <p class="rt-xss-desc">Untrusted payload rendered strictly via <code>Node.textContent</code> (zero HTML parsing, zero script execution):</p>
+      <pre id="rt-xss-render" class="rt-xss-code"></pre>
+    </div>
+
+    <!-- Command Input Line -->
+    <form id="rt-form" class="rt-form" autocomplete="off">
+      <label for="rt-input" class="rt-prompt">bao@diorama:~$ </label>
+      <input id="rt-input" class="rt-input" type="text" maxlength="160" placeholder="Type help, weather rain, ls --sort views, or attack no-token..." spellcheck="false" autocomplete="off">
+      <button class="btn primary rt-btn-sm" type="submit">Run</button>
+    </form>
+  </aside>
+
+  <!-- Publication Detail Modal -->
   <div id="modal" class="modal" hidden>
     <article class="sheet" role="dialog" aria-modal="true" aria-labelledby="p-title">
       <header class="sheet-head">
         <div>
+          <div class="dossier-meta-line">
+            <span id="p-code">PAPER #01</span>
+            <span id="p-clearance" class="cl-badge cl-l3">FEATURED</span>
+          </div>
           <h2 id="p-title"></h2>
           <div id="p-tags" class="tags"></div>
         </div>
@@ -460,7 +552,7 @@
 
       <div class="tabs" role="tablist">
         <button class="tab on" data-tab="pdf" role="tab" type="button">Full Paper (PDF)</button>
-        <button class="tab" data-tab="readme" role="tab" type="button">Documentation (README)</button>
+        <button class="tab" data-tab="readme" role="tab" type="button">Repository README</button>
         <button class="tab" data-tab="comments" role="tab" type="button">Discussion <i id="c-count"></i></button>
       </div>
 
@@ -470,10 +562,10 @@
         <ul id="c-list" class="comments"></ul>
         <form id="c-form" class="c-form" hidden>
           <p id="c-replying" class="replying" hidden><span id="c-replying-to"></span> <button id="c-replying-x" class="btn-ghost" type="button" aria-label="Cancel reply">✕</button></p>
-          <textarea id="c-body" maxlength="1000" rows="3" placeholder="Write a comment or academic discussion question (max 1000 chars)"></textarea>
+          <textarea id="c-body" maxlength="1000" rows="3" placeholder="Write a comment or question (max 1000 chars)..."></textarea>
           <button class="btn primary" type="submit">Post Comment</button>
         </form>
-        <p id="c-login" class="muted" hidden>Sign in with GitHub to join the discussion.</p>
+        <p id="c-login" class="muted" hidden>Sign in via GitHub or Password Login to join the discussion.</p>
       </section>
 
       <footer id="p-admin" class="admin" hidden>
@@ -483,10 +575,28 @@
     </article>
   </div>
 
+  <!-- Password Login Modal -->
+  <div id="modal-login" class="modal" hidden>
+    <form id="login-form" class="sheet narrow" role="dialog" aria-modal="true" aria-labelledby="l-title">
+      <header class="sheet-head">
+        <h2 id="l-title">Sign In</h2>
+        <button type="button" id="l-close" class="btn-ghost" aria-label="Close login dialog">✕</button>
+      </header>
+      <p class="muted">Sign in as non-admin <code>user</code> to test <code>attack privilege</code> (403 role check) or as <code>admin</code> to manage papers.</p>
+      <label>Username<input id="l-user" name="username" required maxlength="64" autocomplete="username" placeholder="user or admin"></label>
+      <label>Password<input id="l-pass" name="password" type="password" required maxlength="128" autocomplete="current-password" placeholder="Enter password"></label>
+      <p id="l-error" class="error" hidden></p>
+      <div class="links">
+        <button class="btn primary" type="submit">Sign In</button>
+        <a id="l-github-link" class="btn-ghost" href="/api/v1/auth/github/login" hidden>Or Sign in with GitHub</a>
+      </div>
+    </form>
+  </div>
+
   <!-- Create Paper Modal (Admin) -->
   <div id="modal-new" class="modal" hidden>
-    <form id="new-form" class="sheet narrow">
-      <header class="sheet-head"><h2>Add New Publication / Paper</h2><button type="button" id="n-close" class="btn-ghost" aria-label="Close">✕</button></header>
+    <form id="new-form" class="sheet narrow" role="dialog" aria-modal="true" aria-labelledby="n-title">
+      <header class="sheet-head"><h2 id="n-title">Add New Publication</h2><button type="button" id="n-close" class="btn-ghost" aria-label="Close">✕</button></header>
       <label>Title<input name="title" required maxlength="200"></label>
       <label>Abstract<textarea name="abstract" rows="4" maxlength="4000"></textarea></label>
       <label>Keywords / Tags (comma-separated)<input name="tags"></label>
