@@ -14,6 +14,15 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- 3D Voxel Block Convergence Intro Overlay (auto-dismisses after ~2.5s or on Skip) -->
+  <div id="intro-overlay" class="intro-overlay" aria-label="Loading portfolio intro">
+    <canvas id="intro-canvas" tabindex="-1" aria-hidden="true"></canvas>
+    <div class="intro-hud">
+      <p class="intro-caption">VU DINH NGOC BAO <span>· ASSEMBLING PORTFOLIO WORLD</span></p>
+      <button id="intro-skip" class="btn-ghost intro-skip" type="button" aria-label="Skip intro animation">Skip ⏭</button>
+    </div>
+  </div>
+
   <!-- HD-2D Poetic Village Diorama Canvas (Three.js + Tilt-Shift DoF + Warm Lantern Bloom + Weather) -->
   <div class="world-bg" aria-hidden="true">
     <canvas id="world" tabindex="-1" aria-label="HD-2D poetic village diorama with lantern reflections, cottages, stone bridge, and weather"></canvas>

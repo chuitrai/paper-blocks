@@ -5,6 +5,7 @@
 
 import { api, apiProbe, ApiError, session, consumeLoginFragment } from "./api.js";
 import { createWorld, clearanceLevel, MOOD_NAMES } from "./world.js";
+import { playIntro } from "./intro.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -939,6 +940,7 @@ function activateLevel2EasterEgg(source = "command") {
 // =========================================================================
 const ALL_COMMANDS = [
   "help",
+  "intro",
   "weather sunset",
   "weather night",
   "weather rain",
@@ -1067,7 +1069,7 @@ async function execCommand(rawInput) {
     case "help":
       logConsoleLine(
         "AVAILABLE COMMANDS:\n" +
-          "  Mood     : weather <sunset | night | rain | morning> | warp world\n" +
+          "  Mood     : weather <sunset | night | rain | morning> | warp world | intro\n" +
           "  Info     : help | whoami (GET /me) | status (GET /status) | stats (GET /stats) | tags (GET /tags)\n" +
           "  Browse   : ls [--tag <t>] [--sort new|views] | search <q> | cat <id> | readme <id> | open <id>\n" +
           "  Session  : login | logout | clear\n" +
@@ -1265,6 +1267,11 @@ async function execCommand(rawInput) {
       session.clear();
       await loadMe();
       logConsoleLine("Session cleared from sessionStorage.", "ok");
+      break;
+
+    case "intro":
+      logConsoleLine("Replaying 3D voxel convergence intro...", "ok");
+      triggerIntro();
       break;
 
     case "sudo":
@@ -1613,9 +1620,24 @@ function setupScrollAnimations() {
 // =========================================================================
 // 7. BOOTSTRAP
 // =========================================================================
+function triggerIntro() {
+  playIntro({
+    overlayEl: $("intro-overlay"),
+    canvasEl: $("intro-canvas"),
+    skipBtnEl: $("intro-skip"),
+  }).catch(() => {
+    const ov = $("intro-overlay");
+    if (ov) ov.hidden = true;
+  });
+}
+
 async function boot() {
+  // Launch 3D grass-block drop & 360° block convergence intro immediately,
+  // yielding one frame so the intro paints instantly before compiling background diorama shaders.
+  triggerIntro();
   setupScrollAnimations();
   document.querySelectorAll(".scramble-target").forEach((el) => scrambleText(el));
+  await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 30)));
 
   try {
     world = createWorld($("world"), {

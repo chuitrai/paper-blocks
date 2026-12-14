@@ -5,6 +5,48 @@
 
 ---
 
+## 2026-12-15 — Antigravity — tinh chỉnh độ sáng dịu nhẹ và đa dạng hoá hiệu ứng riêng cho từng bụi cây / ô cửa
+
+**Đã thay đổi (chỉ trong `app/web/world.js` và mục này của `docs/WORKLOG.md`):**
+- [app/web/world.js](file:///C:/Users/ADMIN/Documents/project/ViettelProject/app/web/world.js):
+  1. **Giảm mạnh độ chói để giữ chất thơ HD-2D ("chỉ hơi ánh lên thôi"):** Hạ `emissiveIntensity` của bụi cây từ `0.72` xuống `0.075` và `auraMat` xuống `0.08` (giữ nguyên màu lá xanh sẫm, không bị cháy sáng neon); hạ độ sáng phủ thêm của ô cửa từ `0.86` xuống `0.08–0.17` tông hổ phách trầm (`#d97706` / `#ea580c`) và nền phòng gỗ tối ấm (`#6e3b16`) để chấn song cửa sổ cùng nhân vật pixel rõ nét; giảm đàn đom đóm trỏ chuột còn 10 đom đóm nhỏ nhấp nháy nhịp thở dịu (`opacity ~0.42`).
+  2. **4 kiểu phản ứng riêng biệt cho các bụi cây:**
+     - **Bụi hoa hồng dại (`rose_petals`):** Ánh hồng dịu, 4 nụ hồng đỏ thẫm nở nhẹ và cánh hoa hồng bay tà tà theo gió xuống bãi cỏ.
+     - **Bụi bướm đêm (`butterflies`):** Tán lá rung rinh làm 2–3 chú bướm vàng vỗ cánh bay xoắn ốc lên không trung.
+     - **Bụi hoa chuông đêm (`moonbell_spores`):** Ánh xanh ngọc rất nhẹ, 3 bông hoa chuông tím-lam rủ xuống đung đưa và vài hạt sương xanh lơ lửng bay lên.
+     - **Bụi chim sẻ cổ đỏ (`robin_leaves`):** Chú chim cổ đỏ pixel nhảy lên ngọn bụi cây vỗ cánh trong khi vài chiếc lá rời cành xoay rơi xuống đất.
+  3. **Mỗi ô cửa sổ / cửa chính có một câu chuyện phản ứng khác nhau:**
+     - **Nhà bên trái:** Cửa chính mở nửa chừng có cư dân bước ra vẫy chào; cửa gác mái có **mèo ngồi bệ cửa ngoắc đuôi**; cửa trái có bóng người ngồi đọc sách; cửa phải ánh lửa bếp bập bùng làm **ống khói trên mái nhả khói trắng**.
+     - **Nhà ở giữa:** Cửa chính chỉ **hé mở một khe nhỏ có đôi mắt tò mò chớp nhìn**; cửa gác mái bay ra các **nốt nhạc vàng `♪`**; cửa trái có người bên trong ngại ngùng **kéo khép hai cánh cửa chớp lại**; cửa phải ánh nến lung linh nhẹ.
+     - **Nhà bên phải:** Cửa sổ trái mở hai cánh cửa chớp có cư dân áo lam vẫy tay; cửa sổ gác mái ánh tím lam phòng thiên văn; cửa phải bập bùng bếp lửa nhả khói ống khói; cửa chính lấp lánh nhẹ ô kính trên.
+  4. **Dòng suối:** Giữ hiệu ứng gợn sóng đồng tâm khi lia chuột và cá chép koi phóng lên bắn nước khi click.
+
+**Đã chạy & kiểm chứng:**
+- `Get-Content <file> -Raw | node --input-type=module --check` cho `api.js`, `world.js`, `intro.js`, `app.js` -> tất cả exit code `0`.
+- Quét mẫu DOM/CSP nguy hiểm và từ khoá thương hiệu trên `app/web/` (trừ `vendor/`) -> `0` vi phạm.
+- Kiểm thử tương tác tự động trên Microsoft Edge Headless CDP (`1440×900`, WebGL bật): `EXCEPTIONS: NONE`.
+
+---
+
+## 2026-12-15 — Antigravity — thêm Intro 3D Voxel Grass-Block rơi và hội tụ khối từ 4 phương 8 hướng
+
+**Đã thay đổi (chỉ trong `app/web/` và mục này của `docs/WORKLOG.md`):**
+- [app/web/intro.js](file:///C:/Users/ADMIN/Documents/project/ViettelProject/app/web/intro.js): module Three.js mới vẽ hoàn toàn bằng procedural pixel-art 16×16 (`NearestFilter`, không dùng tài sản/tên thương hiệu game) với 3 giai đoạn (~3.0s, tích luỹ `dt` có kẹp trần để không bị nhảy khung hình khi biên dịch shader nền):
+  1. **Rơi & tiếp đất:** Khối cỏ 3D (mặt trên cỏ xanh, mặt bên cỏ rủ + đất, viền sáng `EdgesGeometry`) rơi từ trên xuống, nhún đàn hồi (squash-and-rebound) kèm sóng xung kích và 18 hạt voxel.
+  2. **Xoay nhanh & hội tụ 360°:** Khối cỏ tăng tốc xoay tròn (9 -> 30 rad/s) trong khi **40 khối 3D đa chất liệu** (đá rêu, gỗ sồi, kệ sách, đèn lồng phát sáng, pha lê xanh, gạch nung, tán lá) bay xoắn ốc từ khắp mặt cầu Fibonacci 360° (4 phương 8 hướng) tụ vào tâm.
+  3. **Nén & bung mở Portfolio:** Tâm sáng nén lại rồi bùng ra 44 hạt sáng vàng + vòng sóng cổng, kích hoạt hiệu ứng zoom-out/mờ dần để lộ cảnh làng HD-2D và trang Portfolio phía dưới, sau đó `dispose()` toàn bộ WebGLRenderer/geometry/texture của intro (0% tài nguyên GPU/RAM khi nghỉ). Hỗ trợ `prefers-reduced-motion: reduce`, nút `Skip ⏭` (`Esc` / `Space` / click) và chốt an toàn `8000ms`.
+- [app/web/index.html](file:///C:/Users/ADMIN/Documents/project/ViettelProject/app/web/index.html), [app/web/style.css](file:///C:/Users/ADMIN/Documents/project/ViettelProject/app/web/style.css): thêm lớp phủ `#intro-overlay`, `#intro-canvas`, dòng trạng thái `ASSEMBLING PORTFOLIO WORLD`, nút `Skip ⏭`, và media query tắt ngay khi bật `prefers-reduced-motion: reduce`.
+- [app/web/app.js](file:///C:/Users/ADMIN/Documents/project/ViettelProject/app/web/app.js): kích hoạt `triggerIntro()` ngay đầu `boot()` (nhường 1 frame trước khi khởi tạo shader làng HD-2D để intro hiển thị tức thì) và thêm lệnh `intro` vào DevSecOps Console để có thể xem lại bất cứ lúc nào.
+- [app/web/Dockerfile](file:///C:/Users/ADMIN/Documents/project/ViettelProject/app/web/Dockerfile): bổ sung `intro.js` vào lệnh `COPY` sang `/usr/share/nginx/html/`.
+
+**Đã chạy & kiểm chứng:**
+- `Get-Content <file> -Raw | node --input-type=module --check` cho `api.js`, `world.js`, `intro.js`, `app.js` -> tất cả exit code `0`.
+- Quét mẫu DOM/CSP nguy hiểm (`innerHTML|outerHTML|insertAdjacentHTML|document.write|eval(|new Function|onclick=|style="`) và từ khoá thương hiệu (`minecraft|steve|mc-shader`) trên toàn bộ `app/web/` (trừ `vendor/`) -> `0` vi phạm.
+- Chạy máy chủ HTTP kèm header CSP chuẩn của `nginx.conf` + Microsoft Edge Headless CDP (`1440×900`, WebGL bật): xác nhận `EXCEPTIONS: NONE`, chụp ảnh trực tiếp giai đoạn khối cỏ 3D rơi/hội tụ và giai đoạn kết thúc (`#intro-overlay` chuyển sang `hidden: true`, `display: none`, hiển thị trọn vẹn Portfolio + làng HD-2D).
+- `bash scripts/check-no-secrets.sh` -> mục 1 và 2 `[OK]`; mục 3 báo `[FAIL]` như trước do lịch sử git cũ từng chứa `run-local.bat`.
+
+---
+
 ## 2026-12-07 — Antigravity — sửa lỗi màn hình đen và kiểm chứng render HD-2D
 
 **Nguyên nhân lỗi trước đó:** `app/web/world.js` khai báo trùng biến `const postMat` (ở vật liệu cột đèn và shader hậu kỳ) gây `SyntaxError: Identifier 'postMat' has already been declared`, khiến module `app.js` không chạy nên `.reveal` giữ `opacity: 0` và canvas WebGL chưa render. Đồng thời `style.css` thiếu `[hidden] { display: none !important; }` nên `.btn`/`.who` (`display: inline-flex`) ghi đè thuộc tính `hidden`.
